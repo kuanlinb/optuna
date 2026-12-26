@@ -97,6 +97,14 @@ def test_evaluate_on_local() -> None:
     assert global_evaluator.evaluate(study) != default_evaluator.evaluate(study)
 
 
+@pytest.mark.filterwarnings("ignore::UserWarning")
+def test_region_quantile_has_no_effect_on_global_importance() -> None:
+    study = _get_study(seed=0, n_trials=20, is_multi_obj=False)
+    default_evaluator = PedAnovaImportanceEvaluator(region_quantile=1.0, evaluate_on_local=False)
+    evaluator = PedAnovaImportanceEvaluator(region_quantile=0.5, evaluate_on_local=False)
+    assert evaluator.evaluate(study) == default_evaluator.evaluate(study)
+
+
 @pytest.mark.parametrize(
     (
         "directions",

@@ -170,7 +170,7 @@ class PedAnovaImportanceEvaluator(BaseImportanceEvaluator):
             optuna_warn("If `evaluate_on_local` is False, `region_quantile` has no effect.")
 
         self._target_quantile = target_quantile
-        self._region_quantile = region_quantile
+        self._region_quantile = region_quantile if evaluate_on_local else 1.0
         self._evaluate_on_local = evaluate_on_local
 
         # Advanced Setups.
